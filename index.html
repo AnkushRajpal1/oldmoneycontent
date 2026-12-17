@@ -43,6 +43,7 @@ sup{font:500 .16em "DM Mono",monospace;letter-spacing:0;vertical-align:top;posit
 .pj h3{font-size:clamp(40px,4.7vw,78px);margin-bottom:22px}.pj .d{color:var(--mute);font-size:14.5px;line-height:1.1;max-width:270px;font-weight:600}
 .st{display:flex;gap:30px;position:absolute;bottom:24px}.st b{display:block;color:var(--red);font-size:clamp(28px,3vw,40px);letter-spacing:-.05em;font-weight:700}.st span{font-size:13.5px;font-weight:600;display:block;max-width:110px;margin-top:3px}
 .md{position:absolute;right:8px;left:calc(8px + 41%);top:12vh;height:58vh;border-radius:6px;overflow:hidden;cursor:none;background:#ddd;perspective:1100px;isolation:isolate}
+.mm-f{position:absolute;inset:0;visibility:hidden}.mm-f.on{visibility:visible}.mm-f img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.mm-f img.bg{object-fit:cover;filter:blur(24px) brightness(.7);transform:scale(1.15)}
 .vp{position:absolute;z-index:5;left:0;top:0;background:#fff;color:#000;border-radius:6px;padding:7px 10px 7px 7px;font-size:13px;font-weight:600;display:flex;gap:9px;align-items:center;box-shadow:0 2px 10px #0003;pointer-events:none;color:#0a0a0a;white-space:nowrap}
 .vp svg{width:20px;height:14px}
 .fl{position:absolute;left:-14%;right:-14%;top:60%;height:70%;border-radius:50%;background:linear-gradient(#a9a9a7,#d9d9d7 35%,#f2f2f0);box-shadow:0 -6px 30px #0003;z-index:3;pointer-events:none}
@@ -143,7 +144,7 @@ const brands=[['Orbit','700'],['KOBOLD','800'],['Crisp','600'],['Haven','700'],[
 $('#mq').innerHTML=[...brands,...brands].map(b=>`<span style="font-weight:${b[1]}">${b[0]}</span>`).join('');
 // projects
 const P=[
-{b:'₹ Memes',n:'Aarthik Memes',d:'Finance memes people forward before they finish reading. Market moves, money habits and everyday paisa pain, turned into shares.',s:[['12m+','Views across platforms'],['400+','Memes shipped'],['1m+','Shares across platforms']],m:'ring',c:['Nifty ne dil toda, SIP ne sambhala','Sensex up 800 pts / Me: still broke','FD wale uncle be like','Gold ka haemoglobin badh gaya','Budget day mood']},
+{b:'₹ Memes',n:'Aarthik Memes',d:'Finance memes people forward before they finish reading. Market moves, money habits and everyday paisa pain, turned into shares.',s:[['12m+','Views across platforms'],['400+','Memes shipped'],['1m+','Shares across platforms']],m:'memes',c:['Nifty ne dil toda, SIP ne sambhala','Sensex up 800 pts / Me: still broke','FD wale uncle be like','Gold ka haemoglobin badh gaya','Budget day mood']},
 {b:'Research Script Writing',n:'Hebi Scripts',d:'Research-backed scripts for finance reels and videos. Every number checked, every hook written to hold attention.',s:[['100%','Sources checked'],['3 days','Average script turnaround']],m:'code',t1:'research it. script it.',t2:'Source verified ✓'},
 {b:'✎ Explainers',n:'Animation Explainers',d:'Hand-made animated explainers that make money concepts click. Real design, real motion, no AI slop.',s:[['60s','Typical explainer length'],['0','AI-generated frames']],m:'reels'},
 {b:'⚡ Moments',n:'Moment Marketing',d:'Be first with a smart take when markets, budgets and headlines break. From news to post in hours, not days.',s:[['<2 hrs','News to post'],['24/7','Market and news watch']],m:'talk',w:'Breaking<small>10:42 AM · Rate decision</small>',l:['rates on hold','rates on hold. EMI uncles?','EMI uncles: panic mode','meme live in 41 minutes ✓']}];
@@ -152,7 +153,12 @@ const arrow='<svg viewBox="0 0 20 14"><path d="M1 3h4M1 7h7M1 11h4" stroke="#ee3
 const rings=[],talks=[],reels=[];
 P.forEach((p,i)=>{const e=mk('section','pj');e.innerHTML=`<div class="in"><div><div class="bl"><em></em>${p.b}</div><h3 class="h">${p.n}</h3><p class="d">${p.d}</p></div><div class="st">${p.s.map(s=>`<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div></div>`;
 const m=mk('a','md');m.href='#';m.onclick=e=>e.preventDefault();
-if(p.m=='ring'){m.style.background='#e9e8e4';m.append(mk('div','fl'));const r=mk('div','cr');for(let j=0;j<8;j++){const d=mk('div','cd',p.c[j%p.c.length].replace('/','<br>'));d.style.background=art(j+i*3,50);d.style.backgroundSize='200% 200%';d.style.animationDelay=-j*.8+'s';r.append(d)}m.append(r);rings.push({r,n:8})}
+if(p.m=='memes'){m.style.background='#111';
+ const fr=[1,2,3,4,5].map(n=>{const f=mk('div','mm-f',`<img class="bg" src="media/meme${n}.webp" alt=""><img src="media/meme${n}.webp" alt="Aarthik meme ${n}">`);m.append(f);return f});
+ // hard cuts with a random hold each time; never the same hold twice in a row
+ const D=[700,1000,1200];let k=0,last=0;fr[0].classList.add('on');
+ (function next(){const o=D.filter(x=>x!==last);last=o[Math.random()*o.length|0];setTimeout(()=>{fr[k].classList.remove('on');k=(k+1)%fr.length;fr[k].classList.add('on');next()},last)})()}
+else if(p.m=='ring'){m.style.background='#e9e8e4';m.append(mk('div','fl'));const r=mk('div','cr');for(let j=0;j<8;j++){const d=mk('div','cd',p.c[j%p.c.length].replace('/','<br>'));d.style.background=art(j+i*3,50);d.style.backgroundSize='200% 200%';d.style.animationDelay=-j*.8+'s';r.append(d)}m.append(r);rings.push({r,n:8})}
 else{const s=mk('div','scn');
  if(p.m=='still'){s.style.background='#f4f1f0';s.innerHTML='<div class="bl2" style="inset:12%;background:#b9a7c9"></div><div style="position:absolute;inset:10%;background:'+art(2,85)+';border:8px solid #fff;transform:rotate(-8deg);box-shadow:0 10px 30px #0003"></div>'}
  if(p.m=='code'){s.style.background='radial-gradient(circle,#2c5fd1,#0b1d4f 70%)';s.innerHTML='<div class="cap" style="left:0;right:0;text-align:center;color:#cfe0ff;top:30%">'+p.t1+'</div><div style="position:absolute;left:50%;top:48%;translate:-50% 0;background:#69a8ff;color:#fff;padding:12px 30px;border-radius:6px;font-weight:600;font-size:clamp(14px,1.6vw,22px)">'+p.t2+'</div>'}
