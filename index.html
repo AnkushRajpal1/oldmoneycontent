@@ -83,6 +83,13 @@ sup{font:500 .16em "DM Mono",monospace;letter-spacing:0;vertical-align:top;posit
 .bt{display:flex;justify-content:space-between;padding:12px 8px 14px;font-size:12px;color:var(--mute);font-weight:600}.bt a{color:var(--ink)}
 @media(max-width:800px){nav .l{display:none}.hero h1 .tags{display:none}.pj .in{width:calc(100% - 16px);padding:0}.pj .in>div:first-child{top:8vh}.md{left:8px;top:40vh;height:36vh}.st{bottom:12px}.ft{grid-template-columns:1fr 1fr}.tr{margin-left:0}.ts .pill{position:static}.mq .r{font-size:20px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto}}
+
+.fly{position:relative;height:min(100svh,900px);min-height:560px;margin:8px;border-radius:14px;background:var(--panel);overflow:hidden;isolation:isolate}
+.fly .cp{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;pointer-events:none;z-index:0;padding:0 16px}
+.fly .cp h2{font-size:clamp(48px,9vw,140px)}.fly .cp h2 em{font-style:normal;color:var(--red)}.fly .cp p{color:var(--mute);max-width:34ch}
+.fc{position:absolute;left:0;top:0;width:clamp(118px,14vw,200px);aspect-ratio:9/16;margin:0;border-radius:12px;overflow:hidden;background:#000;box-shadow:0 24px 48px -18px #0007,0 0 0 1px #0000001a;will-change:transform;z-index:2;cursor:pointer;transition:scale .3s}
+.fc:hover{scale:1.05;z-index:3}.fc video{width:100%;height:100%;object-fit:cover;display:block}
+.fc figcaption{position:absolute;left:8px;bottom:8px;background:var(--bg);color:var(--ink);border-color:transparent}
 </style>
 </head>
 <body>
@@ -95,6 +102,14 @@ sup{font:500 .16em "DM Mono",monospace;letter-spacing:0;vertical-align:top;posit
 <p class="sub">Money has main character energy. Finance brands sell through stories.<br><b>Memes, scripts, explainers and moments</b>, made easy</p>
 <div class="mq"><div class="t"><div class="dots" id="hd"></div>Trusted by<br>top brands</div><div class="r" id="mq"></div></div>
 </header>
+
+<section class="fly" id="reels" aria-label="Recent work">
+<div class="cp"><span class="pill">Fresh • Off the edit</span><h2 class="h">Stories that<br><em>won't sit still</em></h2><p>5-second cuts from films we've made for money brands.</p></div>
+<figure class="fc"><video src="media/flow.mp4" poster="media/flow.webp" muted loop playsinline autoplay preload="metadata"></video><figcaption class="pill">Market story</figcaption></figure>
+<figure class="fc"><video src="media/vox.mp4" poster="media/vox.webp" muted loop playsinline autoplay preload="metadata"></video><figcaption class="pill">Documentary</figcaption></figure>
+<figure class="fc"><video src="media/beer.mp4" poster="media/beer.webp" muted loop playsinline autoplay preload="metadata"></video><figcaption class="pill">Company story</figcaption></figure>
+</section>
+
 
 <main class="sec" id="projects">
 <div class="fp"><span class="pill">Our • Services</span><br><h2 class="h">Our services<sup>(04)</sup></h2><p>Four ways to put money in the spotlight. Pick one, or run all four.</p></div>
@@ -182,6 +197,28 @@ function ck(){const n=new Date(),p=Object.fromEntries(new Intl.DateTimeFormat('e
  $('#ct').textContent=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit',weekday:'long',month:'short',day:'numeric',timeZoneName:'shortOffset'}).format(n).replace(/(\w+), (\w+ \d+) at (.*) (GMT.*)/,'$3 $1, $2 ($4)')}
 ck();setInterval(ck,1000);
 function fit(){const s=document.querySelector('.big span'),g=s.parentNode;s.style.whiteSpace='nowrap';s.style.fontSize='100px';const w=g.clientWidth-16-g.querySelector('svg').getBoundingClientRect().width-g.clientWidth*.03;s.style.fontSize=Math.floor(100*w/s.getBoundingClientRect().width)+'px'}fit();addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit);
+</script>
+
+<script>
+(()=>{const st=document.getElementById('reels');if(!st)return;const cs=[...st.querySelectorAll('.fc')],M=20;
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const B=cs.map((el,i)=>{const a=[.55,2.4,4.1][i]+Math.random()*.3,sp=70+Math.random()*30;return{el,x:0,y:0,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,hold:false}});
+function place(){const W=st.clientWidth,H=st.clientHeight;B.forEach((b,i)=>{const w=b.el.offsetWidth,h=b.el.offsetHeight;
+b.x=M+(W-w-2*M)*[.12,.5,.86][i];b.y=M+(H-h-2*M)*[.2,.75,.3][i];draw(b)})}
+function draw(b){b.el.style.transform=`translate3d(${b.x}px,${b.y}px,0)`}
+B.forEach(b=>{b.el.addEventListener('mouseenter',()=>b.hold=true);b.el.addEventListener('mouseleave',()=>b.hold=false)});
+let on=false,last=0;
+function tick(t){if(!on)return;const dt=Math.min((t-(last||t))/1000,.05);last=t;const W=st.clientWidth,H=st.clientHeight;
+B.forEach(b=>{if(b.hold)return;const w=b.el.offsetWidth,h=b.el.offsetHeight,mx=W-w-M,my=H-h-M;
+b.x+=b.vx*dt;b.y+=b.vy*dt;
+if(b.x<M){b.x=M;b.vx=Math.abs(b.vx)}else if(b.x>mx){b.x=mx;b.vx=-Math.abs(b.vx)}
+if(b.y<M){b.y=M;b.vy=Math.abs(b.vy)}else if(b.y>my){b.y=my;b.vy=-Math.abs(b.vy)}draw(b)});
+requestAnimationFrame(tick)}
+place();addEventListener('resize',()=>{const W=st.clientWidth,H=st.clientHeight;B.forEach(b=>{b.x=Math.min(Math.max(b.x,M),W-b.el.offsetWidth-M);b.y=Math.min(Math.max(b.y,M),H-b.el.offsetHeight-M);draw(b)})});
+new IntersectionObserver(([e])=>{const v=cs.map(c=>c.querySelector('video'));
+if(e.isIntersecting){v.forEach(x=>x.play().catch(()=>{}));if(!rm&&!on){on=true;last=0;requestAnimationFrame(tick)}}
+else{on=false;v.forEach(x=>x.pause())}},{threshold:.05}).observe(st);
+window.__fly=B;})();
 </script>
 </body>
 </html>
